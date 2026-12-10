@@ -270,7 +270,7 @@ class AutocompleteLight extends HTMLElement {
           var forwardVal = buildFwd(autocompleteSelectEl)
           if (forwardVal) forwardArg += '&forward=' + encodeURIComponent(forwardVal)
         }
-        xhr.open('GET', this.getAttribute('url') + '?q=' + this.input.value + '&page=' + page + forwardArg)
+        xhr.open('GET', this.getAttribute('url') + '?q=' + encodeURIComponent(this.input.value) + '&page=' + encodeURIComponent(page) + forwardArg)
         xhr.send()
       })
       nextPageEl.setAttribute('data-bound', 'true')
