@@ -268,7 +268,7 @@ class AutocompleteLight extends HTMLElement {
         var forwardArg = '';
         if (buildFwd && autocompleteSelectEl) {
           var forwardVal = buildFwd(autocompleteSelectEl)
-          if (forwardVal) forwardArg += '&forward=' + encodeURIComponent(fwd)
+          if (forwardVal) forwardArg += '&forward=' + encodeURIComponent(forwardVal)
         }
         xhr.open('GET', this.getAttribute('url') + '?q=' + this.input.value + '&page=' + page + forwardArg)
         xhr.send()
